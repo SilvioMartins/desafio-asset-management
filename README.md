@@ -5,7 +5,7 @@
 O ecossistema para essa POC é baseado em processamento distribuido com Apache Spark operando de forma isolada e em conteineres para mitigar gargalos de dependencias locais. O fluxo realiza a extracao via JDBC Driver de forma sincrona a partir do banco relacional PostgreSQL, envia os DataFrames para o modulo PortfolioTransformer (onde sao aplicados os Inner Joins de integridade e regras de negocio) e exporta a Tabela Flat unificada salvando em formato fisico CSV no diretorio parametrizado pelo usuario.
 
 ## 2. Estrutura do Projeto
-
+```
 .
 ├── app/
 │   ├── database_manager.py        # Inicialização de esquemas, seeds e extração JDBC
@@ -17,7 +17,7 @@ O ecossistema para essa POC é baseado em processamento distribuido com Apache S
 ├── run_poc.sh                     # Esteira automatizada e idempotente para Unix (Mac/Linux)
 └── run_poc.bat                    # Esteira automatizada nativa para Windows (CMD)
 
-
+```
 ## 3. Infraestrutura e Arquitetura Baseada em Containers
 
 A infraestrutura desta POC foi projetada utilizando o **Docker Compose (`docker-compose.yml`)** para isolar, orquestrar e conectar os componentes da aplicação de forma totalmente agnóstica ao sistema operacional hospedeiro. O ambiente é composto por dois serviços principais que operam em uma rede virtual isolada:
