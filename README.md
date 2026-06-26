@@ -6,7 +6,6 @@ O ecossistema para essa POC é baseado em processamento distribuido com Apache S
 
 ## 2. Estrutura do Projeto
 
-```text
 .
 ├── app/
 │   ├── database_manager.py        # Inicialização de esquemas, seeds e extração JDBC
