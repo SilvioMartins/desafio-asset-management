@@ -70,5 +70,5 @@ O processo de teste utiliza Pytest integrado ao PySpark criando sessoes isoladas
 
 - Escalabilidade com Databricks, Delta Lake e Object Storage (S3): Persistir as camadas fisicas em Object Storages padrao S3 (AWS S3, Cloudflare R2), adotar tabelas Delta para garantir transacoes ACID com suporte a Time Travel e migrar o Spark local para clusters auto-scaling gerenciados para otimizacao de FinOps.
 
-Silvio Martins
+Silvio Martins - 
 Engenheiro de dados
