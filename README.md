@@ -38,9 +38,12 @@ Em ambientes Unix (Mac/Linux):
 ```bash
 chmod +x run_poc.sh
 ./run_poc.sh carteira_flat
+```
 
 Em ambientes Windows (Prompt de Comando/CMD):
+```
 run_poc.bat carteira_flat
+```
 
 As esteiras eliminam volumes antigos, inicializam os containers, injetam o codigo fonte local, baixam o driver JDBC do Postgres, executam o spark-submit repassando os parametros de CLI, rodam a suite de testes unitarios com Pytest calculando cobertura e encerram a infraestrutura de forma limpa. O resultado estara disponivel na pasta host local ./output/carteira_flat/ no formato part-00000-*.csv delimitado por ponto e virgula (;).
 
@@ -48,19 +51,16 @@ Nota: Caso nenhum argumento seja informado, o pipeline adota automaticamente "ca
 
 Validação do Resultado
 As esteiras gerenciam todo o ciclo de vida dos containers, executam o processamento do Spark, rodam os testes unitários e salvam o arquivo analítico final na sua máquina host em:
-
+```
 ./output/carteira_flat/ (ou no nome da subpasta que você informou no terminal).
-
+```
 ## 5. Estrategia de Testes Unitarios e Regras de Negocio
 
-O processo de teste utiliza Pytest integrado ao PySpark criando sessoes isoladas em memoria a partir de dados
-mocados:
+O processo de teste utiliza Pytest integrado ao PySpark criando sessoes isoladas em memoria a partir de dados mocados:
 
 - Integridade dos Joins Estruturais: Filtra posicoes orfas sem correspondencia de fundo ou ativo via Inner Joins.
-- Resiliencia a Dados Opcionais: Garante estabilidade via Left Joins caso emissores ou precos de mercado estejam
-ausentes em uma data especifica, evitando descarte indevido da linha.
-- Imutabilidade e Tipagem: Garante que as projecoes e conversoes de tipos (datas como yyyy-MM-dd e metricas como
-float64) mantenham a precisao analitica.
+- Resiliencia a Dados Opcionais: Garante estabilidade via Left Joins caso emissores ou precos de mercado estejam ausentes em uma data especifica, evitando descarte indevido da linha.
+- Imutabilidade e Tipagem: Garante que as projecoes e conversoes de tipos (datas como yyyy-MM-dd e metricas como float64) mantenham a precisao analitica.
 
 ## 6. Pontos de Melhoria e Evolucao Arquitetural
 
