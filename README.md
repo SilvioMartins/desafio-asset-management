@@ -69,3 +69,6 @@ O processo de teste utiliza Pytest integrado ao PySpark criando sessoes isoladas
 - Migracao para Estrutura de Camadas (Arquitetura Medalhao): Separar o fluxo de dados estritamente em camadas Bronze (Ingestao bruta em Parquet), Silver (Dados limpos e deduplicados) e Gold (Visoes analiticas agregadas por negocio).
 
 - Escalabilidade com Databricks, Delta Lake e Object Storage (S3): Persistir as camadas fisicas em Object Storages padrao S3 (AWS S3, Cloudflare R2), adotar tabelas Delta para garantir transacoes ACID com suporte a Time Travel e migrar o Spark local para clusters auto-scaling gerenciados para otimizacao de FinOps.
+
+Silvio Martins
+Engenheiro de dados
